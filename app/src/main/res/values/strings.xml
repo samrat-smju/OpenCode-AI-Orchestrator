@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">OpenCode</string>
+    <string name="opencode_status_connected">Connected</string>
+    <string name="opencode_status_checking">Checking</string>
+    <string name="opencode_status_disconnected">Offline</string>
+    <string name="action_new_project">New Project</string>
+    <string name="action_new_conversation">New Chat</string>
+    <string name="action_api_settings">API &amp; Server</string>
+    <string name="action_model_manager">Models</string>
+    <string name="action_project_memory">Context</string>
+</resources>

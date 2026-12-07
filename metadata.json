@@ -1,0 +1,6 @@
+{
+  "name": "OpenCode",
+  "description": "OpenCode Companion app to manage AI providers, API keys, free-tier model fallback, coding projects, and persistent conversations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
