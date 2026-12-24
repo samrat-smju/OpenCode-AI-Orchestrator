@@ -38,7 +38,8 @@ class ProviderApiClient(
     try {
       if (provider == ProviderType.GEMINI) {
         val req = Request.Builder()
-          .url("$cleanBase/v1beta/models?key=$apiKey")
+          .url("$cleanBase/v1beta/models")
+          .header("x-goog-api-key", apiKey)
           .get()
           .build()
         httpClient.newCall(req).execute().use { resp ->
@@ -268,10 +269,8 @@ class ProviderApiClient(
       }
       val displayName = obj.optString("displayName").ifBlank { rawName }
       val ctx = obj.optInt("inputTokenLimit", 128_000)
-      val isFree =
-        rawName.contains("flash", ignoreCase = true) ||
-          rawName.contains("gemma", ignoreCase = true) ||
-          rawName.contains("2.5-pro", ignoreCase = true)
+      // The models endpoint does not provide account-specific pricing; do not guess that a model is free.
+      val isFree = false
       list += DiscoveredModel(
         providerId = ProviderType.GEMINI.id,
         modelId = rawName,
@@ -300,15 +299,7 @@ class ProviderApiClient(
       val ctx = obj.optInt("context_length", obj.optInt("context_window", 32768))
       val pricing = obj.optJSONObject("pricing")
       val promptPrice = pricing?.optString("prompt")?.toDoubleOrNull()
-      val isFree =
-        when (provider) {
-          ProviderType.OPENROUTER -> id.endsWith(":free") || promptPrice == 0.0
-          ProviderType.GROQ,
-          ProviderType.CEREBRAS,
-          ProviderType.NVIDIA_NIM,
-          ProviderType.HUGGING_FACE -> true
-          else -> id.contains("free", ignoreCase = true)
-        }
+      val isFree = id.endsWith(":free", ignoreCase = true) || promptPrice == 0.0
       list += DiscoveredModel(
         providerId = provider.id,
         modelId = id,
