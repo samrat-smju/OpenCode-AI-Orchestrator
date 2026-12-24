@@ -82,7 +82,7 @@ Provider API keys are entered in the application. **Do not place real keys in so
 
 The app starts with `http://127.0.0.1:4096` as a local development default. On an Android emulator, the host computer is commonly reachable at `http://10.0.2.2:4096`. On a physical device, use the server's reachable LAN address or a properly configured HTTPS endpoint.
 
-The manifest currently permits cleartext traffic to support local OpenCode development servers. Use HTTP only on a trusted local network. For any server reachable over the public internet, configure HTTPS and do not send credentials over plain HTTP.
+Debug builds permit cleartext traffic to support local OpenCode development servers. Release builds do not enable cleartext traffic by default. Use HTTPS for any server reachable outside a trusted development environment, and never send credentials over public plain HTTP.
 
 ## Architecture
 
