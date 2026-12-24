@@ -50,4 +50,4 @@ Android Keystore
 
 AI generation is not performed locally. A model response requires internet connectivity and either a configured direct provider API key or a working OpenCode server with provider credentials configured.
 
-Do not log or commit credentials. Use HTTPS for remote server connections. The current manifest allows cleartext traffic for local development-server compatibility; use that only on a trusted local network.
+Do not log or commit credentials. Debug builds allow cleartext traffic for local development-server compatibility. Release builds do not enable cleartext traffic by default; use HTTPS for remote server connections.
