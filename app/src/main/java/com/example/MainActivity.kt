@@ -1,6 +1,7 @@
 package com.example
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -18,9 +19,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -33,6 +36,8 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
@@ -107,6 +112,7 @@ fun OpenCodeCompanionApp(viewModel: OpenCodeViewModel) {
 
   var showModelSheet by remember { mutableStateOf(false) }
   var showNewProjectDialog by remember { mutableStateOf(false) }
+  var showAboutDialog by remember { mutableStateOf(false) }
 
   // Zero-permission Android Storage Access Framework launchers
   val folderPickerLauncher =
@@ -240,6 +246,12 @@ fun OpenCodeCompanionApp(viewModel: OpenCodeViewModel) {
                 )
               }
               IconButton(
+                onClick = { showAboutDialog = true },
+                modifier = Modifier.testTag("about_app_btn"),
+              ) {
+                Icon(Icons.Filled.Info, contentDescription = "About this app")
+              }
+              IconButton(
                 onClick = { viewModel.navigateTo(WorkspaceTab.API_SETTINGS) },
                 modifier = Modifier.testTag("topbar_api_settings_btn"),
               ) {
@@ -368,6 +380,30 @@ fun OpenCodeCompanionApp(viewModel: OpenCodeViewModel) {
       onSelectModel = { viewModel.selectModelForActiveConversation(it) },
       onManageModels = { viewModel.navigateTo(WorkspaceTab.MODELS) },
       onDismiss = { showModelSheet = false },
+    )
+  }
+
+  if (showAboutDialog) {
+    AlertDialog(
+      onDismissRequest = { showAboutDialog = false },
+      title = { Text("About OpenCode AI Orchestrator") },
+      text = {
+        androidx.compose.foundation.layout.Column {
+          Text("An independent AI workspace built around your projects and connected AI providers.")
+          Text("Created and maintained by Samrat")
+          Text("@samrat-smju", color = MaterialTheme.colorScheme.primary)
+          Text("GitHub: github.com/samrat-smju", color = MaterialTheme.colorScheme.primary)
+        }
+      },
+      confirmButton = {
+        TextButton(onClick = {
+          showAboutDialog = false
+          runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/samrat-smju")))
+          }
+        }) { Text("View GitHub profile") }
+      },
+      dismissButton = { TextButton(onClick = { showAboutDialog = false }) { Text("Close") } },
     )
   }
 
