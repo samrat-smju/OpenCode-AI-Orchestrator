@@ -6,6 +6,7 @@ Notable changes to this project are documented here.
 
 - Corrected the repository's MIT license text.
 - Added a Windows Gradle wrapper script and documented build requirements.
+- Removed a reference to an ignored repository-local debug keystore; clean clones now use Gradle's standard debug signing.
 - Added GitHub Actions to run unit tests and assemble a debug APK.
 - Removed unused build-time Secrets and Google Services plugins.
 - Removed the hard-coded JVM test-key fallback from production credential encryption.
