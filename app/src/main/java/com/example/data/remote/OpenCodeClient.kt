@@ -231,10 +231,11 @@ class OpenCodeClient(
             val name = m?.optString("name")?.ifBlank { modelId } ?: modelId
             val costObj = m?.optJSONObject("cost")
             val inputCost = costObj?.optDouble("input", -1.0) ?: -1.0
+            // Only label a model free when the server explicitly reports zero input cost
+            // or the model identifier carries the provider's explicit :free marker.
             val isFree =
               modelId.contains(":free", ignoreCase = true) ||
-                inputCost == 0.0 ||
-                providerId in setOf("groq", "cerebras", "google", "nvidia", "huggingface")
+                inputCost == 0.0
             val limitObj = m?.optJSONObject("limit")
             val ctx = limitObj?.optInt("context", 32768) ?: 32768
             models += DiscoveredModel(
