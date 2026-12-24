@@ -12,3 +12,4 @@ Notable changes to this project are documented here.
 - Removed the hard-coded JVM test-key fallback from production credential encryption.
 - Sent Gemini API keys in an HTTP header rather than a query string.
 - Avoided guessing that all models from selected providers are free.
+- Restricted cleartext HTTP permission to debug builds; release builds default to HTTPS-only traffic.
