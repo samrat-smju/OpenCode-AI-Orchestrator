@@ -2,6 +2,7 @@ package com.example
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.example.security.KeystoreCrypto
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,5 +18,10 @@ class ExampleRobolectricTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
     assertEquals("OpenCode AI Orchestrator", appName)
+  }
+
+  @Test
+  fun `reject legacy fixed test-key ciphertext`() {
+    assertEquals("", KeystoreCrypto().decrypt("jvm1:legacy-test-value"))
   }
 }
